@@ -27,7 +27,7 @@ The wiring diagram was created using Cirkit Designer.
 | LM2596 | DC-DC buck converter | 1 |
 | ESP32-DevKitC | Microcontroller | 1 |
 | MPU6050 (GY-521) | 6-axis IMU sensor | 1 |
-| Bus Servo Adapter (A) | UART serial bus interface | 2 |
+| Bus Servo Adapter (A) | UART serial bus interface | 1 |
 | FEETECH ST3215 | 12V, 30kg·cm serial bus servo | 2 |
 
 ## 4. Power Supply and Distribution
