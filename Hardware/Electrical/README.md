@@ -63,7 +63,7 @@ All components share a common electrical ground.
 | RX | GPIO16 | GPIO26 |
 | GND | Common GND | Common GND |
 
-Both servo adapters are intended to operate with jumper configuration A.
+Servo adapter is intended to operate with jumper configuration A.
 
 ### Bus Servo Adapter – ST3215
 
@@ -73,7 +73,7 @@ Both servo adapters are intended to operate with jumper configuration A.
 | V | VCC |
 | G | GND |
 
-Each adapter independently controls one servo motor for either the pitch or roll axis.
+one adapter controls two servo motor for either the pitch or roll axis.
 
 ## 6. Operating Principle
 
@@ -81,7 +81,7 @@ The MPU6050 measures acceleration and angular velocity to estimate the orientati
 
 The ESP32 processes the sensor data and calculates target motor positions to compensate for angular disturbances.
 
-The target positions are transmitted through two independent UART interfaces to the servo adapters. The ST3215 motors use their internal position feedback and control functions to track the commanded positions.
+The target positions are transmitted through two independent UART interfaces to the servo adapter. The ST3215 motors use their internal position feedback and control functions to track the commanded positions.
 
 
 ## 8. Assembly Precautions
