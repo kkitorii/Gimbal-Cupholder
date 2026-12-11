@@ -6,7 +6,7 @@ The electrical system is designed to control a two-axis active self-leveling cup
 
 The system consists of four main sections:
 
-- Power supply and protection
+- Power supply and distribution
 - Microcontroller
 - Orientation sensing
 - Two-axis motor actuation
@@ -24,11 +24,9 @@ The power distribution circuit supplies battery voltage to the servo motors and 
 ## 3. Hardware Components
 
 | Component | Specification | Quantity |
-|---|---|---|
+|---|---|---:|
 | Battery | 3S1P Li-ion, 10.8V, 2450mAh | 1 |
 | XT60 Connector | Power connector | 1 pair |
-| Inline Fuse | 10A | 1 |
-| Main Power Switch | DC 12V, 20A | 1 |
 | WAGO 221-415 | 5-port power distribution connector | 2 |
 | LM2596 | DC-DC buck converter | 1 |
 | ESP32-DevKitC | Microcontroller | 1 |
@@ -40,7 +38,7 @@ The power distribution circuit supplies battery voltage to the servo motors and 
 
 The system is powered by a 3S1P lithium-ion battery with a nominal voltage of 10.8V and a fully charged voltage of 12.6V.
 
-The battery supplies power through an XT60 connector, an inline fuse, and a main power switch.
+The battery supplies power through an XT60 connector and a main power switch.
 
 Two WAGO connectors distribute positive and negative power separately to the following components:
 
@@ -132,10 +130,8 @@ The system uses the Arduino framework with the SCServo library.
 
 The serial communication interface is initialized as follows:
 
-```cpp
-Serial2.begin(1000000, SERIAL_8N1, 16, 17);
-st.pSerial = &Serial2;
-```
+    Serial2.begin(1000000, SERIAL_8N1, 16, 17);
+    st.pSerial = &Serial2;
 
 The MPU6050 communicates through the I2C interface using GPIO21 and GPIO22.
 
@@ -147,20 +143,10 @@ The control software reads the sensor measurements, calculates the required comp
 
 - Adjust and verify the LM2596 output voltage to 5V before connecting the ESP32.
 - Verify compatibility with the fully charged battery voltage of 12.6V.
-- Confirm the appropriate fuse rating and wire current capacity.
+- Confirm the current capacity of the wires, connectors, and power switch.
 - Verify the physical pin assignments of the servo adapter and motors.
 - Ensure that both servo motors have different communication IDs.
 - Keep the positive and negative WAGO distribution connectors electrically isolated from each other.
 - Maintain a common ground between the ESP32, Bus Servo Adapter, and power supply.
-- Ensure that the ESP32 receives regulated 5V through the appropriate power input, not through the 3.3V pin.
+- Ensure that the ESP32 receives regulated 5V through the appropriate power input.
 - Check all power and signal connections before operating both motors simultaneously.
-
-## 9. Hardware Validation
-
-The ESP32, MPU6050, and ST3215 motors have undergone initial physical testing.
-
-UART communication with the servo motors and motor position control have been demonstrated.
-
-Both motors are controlled through a shared serial communication interface using their individual motor IDs.
-
-Further testing is required to verify the reliability of simultaneous two-axis control, communication stability, and integrated self-leveling performance under operating conditions.
